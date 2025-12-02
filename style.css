@@ -1,0 +1,252 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+
+body {
+  margin: 0;
+  padding: 0;
+  padding-top: 120px;
+}
+
+/* Навигационное меню*/
+
+.header {
+    background-color: rgb(175, 175, 215);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.container {
+  display: flex;
+  justify-content: space-between; /* логотип слева, меню справа */
+  align-items: center;
+  margin: 10px;
+  height: 100px;
+  width: 100%;
+}
+
+.img-logo {
+  border-radius: 50%;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 50px; /* ← вот расстояние между ссылками! */
+  align-items: center;
+}
+
+.item {
+  background-color: black;
+  text-align: center;
+  padding: 5px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #f3f3f3;
+  font-weight: bold;
+}
+
+.item:hover{
+ background-color: rgb(72, 68, 68);
+ color: rgb(255, 0, 0);
+ padding: 7px 25px;
+ border-radius: 15px;  
+}
+
+@media (max-width: 760px) {
+  .header {
+    flex-direction: column; /* теперь всё в столбик */
+    align-items: flex-start; /* логотип и меню — по левому краю */
+    gap: 16px; /* отступ между логотипом и меню */
+    padding: 16px;
+  }
+
+  .nav-menu {
+    flex-direction: column; /* ссылки друг под другом */
+    gap: 12px; /* отступ между ссылками */
+    width: 100%; /* занимает всю ширину (опционально) */
+  }
+}
+
+/* Приветственный блок*/
+
+.greetings {
+  background-image: url(backfon.jfif);
+  background-size: cover;      /* растягивает без искажений, заполняя всю область */
+  background-position:left; /* центрирует изображение */
+  background-repeat: no-repeat; /* запрещает повтор */
+  height: 500px;              /* ← задай нужную высоту (в px, vh и т.д.) */
+  width: 100%; 
+  margin-top: 20px;   
+}
+
+.hello {
+  text-align: center;
+  margin-left: 50px;
+  margin-bottom: 120px;
+  color: rgb(240, 121, 10);
+  font-size: 14px;
+  font-weight: 40px;
+}
+
+.title {
+  text-shadow: 1px 1px 4px rgb(138, 67, 0);
+}
+
+.btn {
+  background-color: rgb(178, 245, 212);
+  border-radius: 10px;
+  color: black;
+}
+
+.greetings h1{
+  font-size: 50px;
+  color: rgb(161, 0, 0);
+  text-shadow: -2px 2px 5px rgb(179, 136, 136);
+  text-decoration: solid;
+}
+
+.container2 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+}
+
+.card-container2 {
+    background-color: rgb(81, 102, 124);
+    border-radius: 12px;
+    padding: 20px;
+    width: calc(50% - 10px);
+    box-sizing: border-box;
+    max-width: 300px;
+    display: flex;
+    text-align: center;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: transform 0.2s ease;
+}
+
+.card-container2:hover {
+  transition: translateY (-px);  
+}
+
+.btn:hover {
+  background-color: rgb(64, 128, 126);
+  border-radius: 15px;
+  color: rgb(151, 12, 12);
+}
+
+.title:hover {
+  font-size: 20px;
+  color: rgb(220, 219, 218);
+  text-shadow: 2px 2px 4px rgb(12, 11, 10);
+
+}
+
+@media (min-width:760px) {
+    .card-container2 {
+        width: calc(25- 15x);
+    }
+}
+
+@media (min-width: 90px) {
+    .card-container2 {
+        width: auto;
+        min-width: 250px;
+        flex: 1;
+    }
+}
+
+/* блок 1 */
+
+.block1 {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  margin-top: 20px;
+  background-color: rgb(97, 153, 163);
+}
+
+.text-content {
+  width: 100%;
+  font-style: URW Chancery L, cursive;
+  margin-top: 100px;
+}
+
+.highlight {
+  color: red;
+}
+
+.img-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.img-gallery img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+@media(min-width: 760px) {
+  .block1 {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 40px;
+  
+  }
+
+  .text-content {
+    width: 50%;
+    max-width: 600px;
+  }
+
+  .img-gallery {
+    width: 50%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+}
+
+/*Блок 2*/
+
+.block2 {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.carousel {
+  width: 90%;           /* 90% от ширины родителя */
+  max-width: 1000px;    /* но не больше 1000px */
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.block2 h2 {
+  text-align: center;
+  color: rgb(54, 48, 48);
+}
+
+
+/* Футер */
+
+.footer {
+  background-color: rgb(86, 72, 72);
+  color: white;
+  text-align: center;
+  height: 40px;
+  margin-top: 20px;
+}
